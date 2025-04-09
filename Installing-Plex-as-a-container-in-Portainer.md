@@ -42,7 +42,8 @@ Ga naar Volumes en voeg toe:
 
 `Klik op “Bind” in plaats van “Volume”` (zit rechts van die blauwe knop bij Writable / Read-only)
 
-![image](https://github.com/user-attachments/assets/1400d46d-4437-4d55-8463-77c6e1ba6539)
+![image](https://github.com/user-attachments/assets/8150efb8-b044-422d-983b-e0f067eaf51d)
+
 
 
 Dan verandert het veld onderaan en mág je zelf het pad typen
