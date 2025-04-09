@@ -17,10 +17,10 @@
       `- init-folders`
     `restart: unless-stopped`
     `environment:`
-      `MYSQL_ROOT_PASSWORD: Trustno1`
+      `MYSQL_ROOT_PASSWORD: <INSERT PASSWORD1>`
       `MYSQL_DATABASE: wordpress`
       `MYSQL_USER: wpuser`
-      `MYSQL_PASSWORD: Trustno1`
+      `MYSQL_PASSWORD: <INSERT PASSWORD2>`
     `volumes:`
       `- mariadb_data:/config`
     `networks:`
@@ -38,7 +38,7 @@
       `WORDPRESS_DB_HOST: mariadb:3306`
       `WORDPRESS_DB_NAME: wordpress`
       `WORDPRESS_DB_USER: wpuser`
-      `WORDPRESS_DB_PASSWORD: Trustno1`
+      `WORDPRESS_DB_PASSWORD: <INSERT PASSWORD2>`
     `volumes:`
       `- wordpress_data:/var/www/html`
     `networks:`
