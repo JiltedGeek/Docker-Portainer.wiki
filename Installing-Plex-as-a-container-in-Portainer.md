@@ -40,24 +40,24 @@ Scroll naar Advanced container settings:
 
 Ga naar Volumes en voeg toe:
 
-Klik op “Bind” in plaats van “Volume” (zit rechts van die blauwe knop bij Writable / Read-only)
+**Klik op “Bind” in plaats van “Volume”** (zit rechts van die blauwe knop bij Writable / Read-only)
 
 Dan verandert het veld onderaan en mág je zelf het pad typen
 
 Typ dan bijvoorbeeld:
 
 
-`/home/pi/plex/config bij Host-path`
+`/home/pi/plex/config` bij Host-path
 
-`/config bij Container-path`
+`/config` bij Container-path
 
 
 Herhaal dat daarna voor:
 
 
-`/home/pi/plex/tv → /tv`
+`/home/pi/plex/tv` → `/tv`
 
-`/home/pi/plex/movies → /movies`
+`/home/pi/plex/movies` → `/movies`
 
 
 Bij Network → kies eventueel host (voor automatische DLNA/upnp ontdekking)
