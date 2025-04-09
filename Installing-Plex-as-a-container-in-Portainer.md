@@ -34,7 +34,7 @@ Vul in:
 
 `Name: plex`
 
-`Image: linuxserver/plex`
+`Image: linuxserver/plex:latest`
 
 Scroll naar Advanced container settings:
 
