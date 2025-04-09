@@ -1,6 +1,9 @@
-> > Stap voor stap: Portainer op een Raspberry Pi via Docker
+# Stap voor stap: Portainer op een Raspberry Pi via Docker
+
 1. Zorg dat Docker draait op je Pi
+
 Als je dat nog niet gedaan hebt:
+
 
   `curl -sSL https://get.docker.com | sh`
 
@@ -17,6 +20,7 @@ Daarna even opnieuw inloggen of rebooten.
 
 
 3. Start Portainer met de juiste ARM-image
+
 
 `docker run -d \`
 
