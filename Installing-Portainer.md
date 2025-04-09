@@ -4,15 +4,10 @@
 
 Als je dat nog niet gedaan hebt:
 
-` `
 
 `curl -sSL https://get.docker.com | sh`
-
-` `
-
 `sudo usermod -aG docker $USER`
 
-` `
 
 Daarna even opnieuw inloggen of rebooten.
 
