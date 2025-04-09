@@ -40,7 +40,7 @@ Scroll naar Advanced container settings:
 
 Ga naar Volumes en voeg toe:
 
-`Klik op “Bind” in plaats van “Volume”` (zit rechts van die blauwe knop bij Volume)
+`Klik op “Bind”` in plaats van “Volume” (zit rechts van die blauwe knop bij Volume)
 
 ![image](https://github.com/user-attachments/assets/8150efb8-b044-422d-983b-e0f067eaf51d)
 
