@@ -1,0 +1,55 @@
+`version: '3.8'`
+
+`services:`
+  `init-folders:`
+    `image: alpine:latest`
+    `container_name: init-folders`
+    `command: sh -c "mkdir -p /data/mariadb /data/wordpress && chown -R 1000:1000 /data"`
+    `volumes:`
+      `- mariadb_data:/data/mariadb`
+      `- wordpress_data:/data/wordpress`
+    `restart: "no"`
+
+  `mariadb:`
+    `image: linuxserver/mariadb:latest`
+    `container_name: mariadb`
+    `depends_on:`
+      `- init-folders`
+    `restart: unless-stopped`
+    `environment:`
+      `MYSQL_ROOT_PASSWORD: Trustno1`
+      `MYSQL_DATABASE: wordpress`
+      `MYSQL_USER: wpuser`
+      `MYSQL_PASSWORD: Trustno1`
+    `volumes:`
+      `- mariadb_data:/config`
+    `networks:`
+      `- wpnet`
+
+  `wordpress:`
+    `image: wordpress:latest`
+    `container_name: wordpress`
+    `depends_on:`
+      `- mariadb`
+    `restart: unless-stopped`
+    `ports:`
+      `- "80:80"`
+    `environment:`
+      `WORDPRESS_DB_HOST: mariadb:3306`
+      `WORDPRESS_DB_NAME: wordpress`
+      `WORDPRESS_DB_USER: wpuser`
+      `WORDPRESS_DB_PASSWORD: Trustno1`
+    `volumes:`
+      `- wordpress_data:/var/www/html`
+    `networks:`
+      `- wpnet`
+
+`volumes:`
+  `mariadb_data:`
+    `name: mariadb_data`
+  `wordpress_data:`
+    `name: wordpress_data`
+
+`networks:`
+  `wpnet:`
+    `driver: bridge`
