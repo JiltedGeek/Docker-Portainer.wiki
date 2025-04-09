@@ -34,6 +34,16 @@
       `- /data/media/series:/tv`
       `- /data/media/movies:/movies`
     `network_mode: host  # nodig voor DLNA/Casting`
+    `ports:`
+      `- 32400:32400       # Web interface & streaming`
+      `- 32469:32469       # DLNA`
+      `- 1900:1900/udp     # SSDP (DLNA discovery)`
+      `- 5353:5353/udp     # mDNS`
+      `- 32410:32410/udp   # Chromecast`
+      `- 32411:32411/udp   # Chromecast`
+      `- 32412:32412/udp   # Chromecast`
+      `- 32413:32413/udp   # Chromecast`
+      `- 32414:32414/udp   # Chromecast`
     `depends_on:`
       `- init-folders`
     `restart: unless-stopped`
