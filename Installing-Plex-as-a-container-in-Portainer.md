@@ -40,7 +40,7 @@ Scroll naar Advanced container settings:
 
 Ga naar Volumes en voeg toe:
 
-**Klik op “Bind” in plaats van “Volume”** (zit rechts van die blauwe knop bij Writable / Read-only)
+`Klik op “Bind” in plaats van “Volume”` (zit rechts van die blauwe knop bij Writable / Read-only)
 
 Dan verandert het veld onderaan en mág je zelf het pad typen
 
