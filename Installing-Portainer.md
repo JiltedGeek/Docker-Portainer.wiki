@@ -6,11 +6,15 @@ Als je dat nog niet gedaan hebt:
 
 `sudo usermod -aG docker $USER`
 
+
 Daarna even opnieuw inloggen of rebooten.
+
 
 2. Maak een volume voor Portainer data
 
+
 `docker volume create portainer_data`
+
 
 3. Start Portainer met de juiste ARM-image
 
@@ -23,12 +27,17 @@ Daarna even opnieuw inloggen of rebooten.
   `-v portainer_data:/data \`
   `portainer/portainer-ce:linux-arm`
 
+
 🔒 Poort 9443 is voor HTTPS toegang, dus je kunt veilig inloggen op https://<IP-van-je-raspberry>:9443.
 
+
 4. Open Portainer
+
 Ga naar je browser en typ:
 
+
 `https://<IP-van-je-raspberry>:9443`
+
 
 De eerste keer maak je een admin-account aan.
 
