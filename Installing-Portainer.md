@@ -1,5 +1,7 @@
 # Stap voor stap: Portainer op een Raspberry Pi via Docker
 
+***
+
 ### 1. Zorg dat Docker draait op je Pi
 
 Als je dat nog niet gedaan hebt:
