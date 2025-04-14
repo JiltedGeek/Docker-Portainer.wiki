@@ -1,15 +1,15 @@
 # Stacks script for creating a Minecraft server as a container in Portainer
 
 
-`version: "3.8"
-
-services:
-  init-minecraft-dirs:
-    image: busybox
-    command: >
-      sh -c "mkdir -p /data /data/minecraft /data/minecraft/world &&
-             chown -R 1000:1000 /data"
-    restart: "no"
+  version: "3.8"
+  
+  services:
+    init-minecraft-dirs:
+      image: busybox
+      command: >
+        sh -c "mkdir -p /data /data/minecraft /data/minecraft/world &&
+        chown -R 1000:1000 /data"
+      restart: "no"
 
   minecraft-server:
     image: itzg/minecraft-server:latest
