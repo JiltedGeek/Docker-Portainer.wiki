@@ -43,13 +43,13 @@ volumes:
  ### Create script in home folder calles backup-minecraft.sh 
 
 
-`sudo nano backup-minecraft.sh`
+```sudo nano backup-minecraft.sh```
 
 
 ### The script
 
 
-#!/bin/bash
+```#!/bin/bash
 
 # Instellingen
 CONTAINER_NAME="minecraft-minecraft-server-1"
@@ -77,13 +77,13 @@ docker unpause "$CONTAINER_NAME"
 ls -tp "$BACKUP_DIR"/*.tar.gz | grep -v '/$' | tail -n +8 | xargs -r rm --
 
 echo "Backup voltooid: $BACKUP_FILE"
-
+```
 
 
 ### Make the script executable
 
 
-`chmod +x backup-minecraft.sh`
+```chmod +x backup-minecraft.sh```
 
 
 ***
@@ -92,12 +92,12 @@ echo "Backup voltooid: $BACKUP_FILE"
 ### Schedule the script for everyday at 3:00 (AM) and 7 days a week (removes the first when the 8th is created)
 
 
-`crontab -e`
+```crontab -e```
 
 
 ### Add the following line at the bottom
 
 
-`0 3 * * * /home/pi/backup-minecraft.sh >> /data/minecraft/backups/backup-log.txt 2>&1`
+```0 3 * * * /home/pi/backup-minecraft.sh >> /data/minecraft/backups/backup-log.txt 2>&1```
 
 
