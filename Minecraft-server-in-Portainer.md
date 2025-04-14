@@ -101,3 +101,5 @@ echo "Backup voltooid: $BACKUP_FILE"
 ```0 3 * * * /home/pi/backup-minecraft.sh >> /data/minecraft/backups/backup-log.txt 2>&1```
 
 
+***
+
