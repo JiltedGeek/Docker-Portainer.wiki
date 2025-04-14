@@ -7,8 +7,8 @@
     init-minecraft-dirs:
       image: busybox
       command: >
-        sh -c "mkdir -p /data /data/minecraft /data/minecraft/world &&
-        chown -R 1000:1000 /data"
+        sh -c "mkdir -p /data /data/minecraft /data/minecraft/backups /data/minecraft/world &&
+        chown -R 1000:1000 /data && chmod -R u+rwX /data/minecraft/backups"
       restart: "no"
 
   minecraft-server:
@@ -49,24 +49,35 @@ volumes:
 ### The script
 
 
-`#!/bin/bash`
+#!/bin/bash
 
-`# Instellingen`
-`BACKUP_DIR="/home/pi/minecraft_backups"`
-`WORLD_DIR="/home/pi/minecraft_data/world"`
-`DATE=$(date +'%Y-%m-%d')`
-`BACKUP_FILE="$BACKUP_DIR/world-$DATE.tar.gz"`
+# Instellingen
+CONTAINER_NAME="minecraft-minecraft-server-1"
+WORLD_DIR="/data/minecraft/world"
+BACKUP_DIR="/data/minecraft/backups"
+DATE=$(date +'%Y-%m-%d')
+BACKUP_FILE="$BACKUP_DIR/world-$DATE.tar.gz"
 
-`# Backup directory aanmaken als die nog niet bestaat`
-`mkdir -p "$BACKUP_DIR"`
+# Backup directory aanmaken als die nog niet bestaat
+mkdir -p "$BACKUP_DIR"
 
-`# Compressie van de wereldmap`
-`tar -czf "$BACKUP_FILE" "$WORLD_DIR"`
+# Container pauzeren om corrupte saves te voorkomen
+docker pause "$CONTAINER_NAME"
 
-`# Alleen de 7 meest recente backups behouden`
-`ls -tp "$BACKUP_DIR"/*.tar.gz | grep -v '/$' | tail -n +8 | xargs -r rm --`
+# Wacht een paar seconden zodat alles stabiel is
+sleep 5
 
-`echo "Backup voltooid: $BACKUP_FILE"`
+# Maak de backup
+tar -czf "$BACKUP_FILE" -C "$(dirname "$WORLD_DIR")" "$(basename "$WORLD_DIR")"
+
+# Container weer hervatten
+docker unpause "$CONTAINER_NAME"
+
+# Oude backups opruimen (alleen de 7 nieuwste houden)
+ls -tp "$BACKUP_DIR"/*.tar.gz | grep -v '/$' | tail -n +8 | xargs -r rm --
+
+echo "Backup voltooid: $BACKUP_FILE"
+
 
 
 ### Make the script executable
