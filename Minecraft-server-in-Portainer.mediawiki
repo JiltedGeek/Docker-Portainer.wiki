@@ -2,34 +2,37 @@
 
 
 `version: "3.8"
+
 services:
   init-minecraft-dirs:
     image: busybox
     command: >
-      `sh -c "mkdir -p /data /data/backups /data/minecraft /data/minecraft/world &&`
-             `chown -R 1000:1000 /data"`
-    `restart: "no"`
-  `minecraft-server:`
-    `image: itzg/minecraft-server:latest`
-    `depends_on:`
-      `- init-minecraft-dirs`
-    `environment:`
-      `EULA: "TRUE"`
-      `VERSION: "1.21.4"`
-      `TYPE: "VANILLA"`
-      `ENABLE_ROLLING_LOGS: "true"`
-      `TZ: "Europe/Amsterdam"`
-      `SEED: "-5633977550482986697"`
-      `DIFFICULTY: "normal"`
-      `MODE: "survival"`
-    `ports:`
-      `- "25565:25565"`
-    `volumes:`
-      `- /data/minecraft:/data`
-      `- /data/minecraft/world:/data/world  # world map op een aparte hostmap`
-    `restart: unless-stopped`
-`volumes:`
-  `minecraft_data:`
+      sh -c "mkdir -p /data /data/minecraft /data/minecraft/world &&
+             chown -R 1000:1000 /data"
+    restart: "no"
+
+  minecraft-server:
+    image: itzg/minecraft-server:latest
+    depends_on:
+      - init-minecraft-dirs
+    environment:
+      EULA: "TRUE"
+      VERSION: "1.21.4"
+      TYPE: "VANILLA"
+      ENABLE_ROLLING_LOGS: "true"
+      TZ: "Europe/Amsterdam"
+      SEED: "-5633977550482986697"
+      DIFFICULTY: "normal"
+      MODE: "survival"
+    ports:
+      - "25565:25565"
+    volumes:
+      - /data/minecraft:/data
+      - /data/minecraft/world:/data/world  # world map op een aparte hostmap
+    restart: unless-stopped
+
+volumes:
+  minecraft_data:`
 
 
 ***
