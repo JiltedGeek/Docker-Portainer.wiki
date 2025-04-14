@@ -1,6 +1,6 @@
 # Stacks script for creating a Minecraft server as a container in Portainer
 
-
+`
   version: "3.8"
   
   services:
@@ -32,8 +32,8 @@
     restart: unless-stopped
 
 volumes:
-  minecraft_data:`
-
+  minecraft_data:
+`
 
 ***
 
