@@ -90,3 +90,13 @@ echo "Backup voltooid: $BACKUP_FILE"
 
 Schedule the script for everyday at 3:00 (AM) and 7 days a week (removes the first when the 8th is created)
 
+
+`crontab -e`
+
+
+Add the following line at the bottom
+
+
+`0 3 * * * /home/pi/backup-minecraft.sh >> /data/minecraft/backups/backup-log.txt 2>&1`
+
+
