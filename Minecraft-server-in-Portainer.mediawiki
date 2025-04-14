@@ -2,7 +2,6 @@
 
 
 `version: "3.8"`
-
 `services:`
   `init-minecraft-dirs:`
     `image: busybox`
@@ -10,7 +9,6 @@
       `sh -c "mkdir -p /data /data/backups /data/minecraft /data/minecraft/world &&`
              `chown -R 1000:1000 /data"`
     `restart: "no"`
-
   `minecraft-server:`
     `image: itzg/minecraft-server:latest`
     `depends_on:`
@@ -30,7 +28,6 @@
       `- /data/minecraft:/data`
       `- /data/minecraft/world:/data/world  # world map op een aparte hostmap`
     `restart: unless-stopped`
-
 `volumes:`
   `minecraft_data:`
 
