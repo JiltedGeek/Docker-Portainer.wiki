@@ -11,8 +11,8 @@ services:
       - PUID=1000                     # Pas dit aan naar je gebruikers-ID
       - PGID=1000                     # Pas dit aan naar je groeps-ID
       - TZ=Europe/Amsterdam
-      - SETTINGS_ENCRYPTION_KEY=Trustno1   # ← zelf kiezen en veilig bewaren
-      - DUPLICATI__WEBSERVICE_PASSWORD=Trustno1 # <ui password>
+      - SETTINGS_ENCRYPTION_KEY=   # ← zelf kiezen en veilig bewaren
+      - DUPLICATI__WEBSERVICE_PASSWORD= # <ui password>
     volumes:
       - /volume1/docker/duplicati/config:/config           # Config en database
       - /volume1/docker/duplicati/backups:/backups         # (optioneel) opslag lokaal
