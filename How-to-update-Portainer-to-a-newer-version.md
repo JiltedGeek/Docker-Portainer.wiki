@@ -1,4 +1,4 @@
-Log into ssh of your Portainer server
+Log in via ssh to your Portainer server
 
 Give the following commands:
 
