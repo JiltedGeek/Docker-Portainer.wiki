@@ -24,11 +24,6 @@ services:
       - net.ipv4.ping_group_range=0 2147483647
     security_opt:
       - no-new-privileges:true
-    healthcheck:
-      test: ["CMD", "/connector/scripts/healthcheck.sh"]
-      interval: 30s
-      timeout: 10s
-      retries: 5
 ```
 
 On the twingate page you should see the connector lighting up green now.
