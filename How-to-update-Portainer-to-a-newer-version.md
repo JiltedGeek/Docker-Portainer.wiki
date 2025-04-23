@@ -19,3 +19,5 @@ docker run -d -p 8000:8000 -p 9443:9443 \
   -v portainer_data:/data \
   portainer/portainer-ce:latest
 ```
+
+Done! Log in to your Portainer servers website and all should be updated
