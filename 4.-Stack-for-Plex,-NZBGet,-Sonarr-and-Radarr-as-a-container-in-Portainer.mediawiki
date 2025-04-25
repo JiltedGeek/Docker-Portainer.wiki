@@ -62,8 +62,8 @@ services:
     volumes:
       - /data/config/nzbget:/config
       - /data/downloads:/downloads
-      - /data/media/series:/tv
-      - /data/media/movies:/movies
+      - /data/downloads/series:/tv
+      - /data/downloads/movies:/movies
     ports:
       - 6789:6789
     depends_on:
@@ -103,6 +103,7 @@ services:
     depends_on:
       - init-folders
     restart: unless-stopped
+    
 ```
 
 The default password for NZBGet is:
