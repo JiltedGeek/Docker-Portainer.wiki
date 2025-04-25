@@ -104,3 +104,8 @@ services:
       - init-folders
     restart: unless-stopped
 ```
+
+The default password for NZBGet is:
+user: nzbget
+password: tegbzn6789
+
