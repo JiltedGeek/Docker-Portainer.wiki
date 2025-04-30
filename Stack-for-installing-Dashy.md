@@ -1,3 +1,4 @@
+```
 version: "3.8"
 services:
   dashy:
@@ -11,3 +12,7 @@ services:
 
 volumes:
   dashy_data:
+
+```
+
+After deploying let Dashy do its thing first. Watch the logging to see if it is done. If it is, go to the http://ip-address:8080 to use it
