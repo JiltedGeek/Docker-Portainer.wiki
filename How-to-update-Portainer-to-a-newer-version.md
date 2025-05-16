@@ -22,7 +22,7 @@ docker run -d -p 8000:8000 -p 9443:9443 \
 
 Done! Log in to your Portainer servers website and all should be updated
 
-Update the Portainer agent?
+# Update the Portainer agent?
 
 Follow these steps:
 
