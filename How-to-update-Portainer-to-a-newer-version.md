@@ -21,3 +21,31 @@ docker run -d -p 8000:8000 -p 9443:9443 \
 ```
 
 Done! Log in to your Portainer servers website and all should be updated
+
+Update the Portainer agent?
+
+Follow these steps:
+
+```
+docker stop portainer_agent
+```
+
+```
+docker rm portainer_agent
+```
+
+```
+docker pull portainer/agent:latest
+```
+
+```
+docker run -d \
+  -p 9001:9001 \
+  --name portainer_agent \
+  --restart=always \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -v /var/lib/docker/volumes:/var/lib/docker/volumes \
+  portainer/agent:latest
+```
+
+
