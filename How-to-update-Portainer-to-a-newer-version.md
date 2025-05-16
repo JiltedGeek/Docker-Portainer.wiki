@@ -12,6 +12,9 @@ docker rm portainer
 
 ```
 docker pull portainer/portainer-ce:latest
+```
+
+```
 docker run -d -p 8000:8000 -p 9443:9443 \
   --name portainer \
   --restart=always \
@@ -36,6 +39,9 @@ docker rm portainer_agent
 
 ```
 docker pull portainer/agent:latest
+```
+
+```
 docker run -d \
   -p 9001:9001 \
   --name portainer_agent \
